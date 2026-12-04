@@ -12,7 +12,7 @@ Este proyecto continúa la Tarea 4. Los cambios realizados a partir de la retroa
 
 **Audiencia:** público general y estudiantes interesados en la incidencia delictiva en Los Ángeles.
 
-### Nombre y fuente de la base de datos seleccionada
+**Nombre y fuente de la base de datos seleccionada**
 
 Decidimos utilizar la misma base que exploramos en la Tarea 3: datos sobre criminalidad en Los Ángeles de 2020 a 2024.
 
@@ -24,21 +24,21 @@ Los Angeles Open Data: https://data.lacity.org/Public-Safety/Crime-Data-from-202
 https://data.lacity.org/api/v3/views/2nrs-mtv8/export.csv?accessType=DOWNLOAD
 ```
 
-(La URL de descarga cambió respecto a la última entrega. Se desconoce la razón; fue un cambio de la fuente. La URL anterior, `https://data.lacity.org/api/views/2nrs-mtv8/rows.csv?accessType=DOWNLOAD`, dejó de funcionar y devolvía el error 410. El archivo descargado con la nueva URL también cambió el formato de las fechas, de `05/29/2020 12:00:00 AM` a `2020 May 29 12:00:00 AM`. Esto obligó a modificar los archivos que descargan y leen la base: `pipelines/t01_download_data.sh`, `sql/02_clean.sql` y `notebooks/nb01_estructura_perfilado.ipynb`.)
+(La URL de descarga cambió respecto a la última entrega. Se desconoce la razón; fue un cambio de la fuente. La URL anterior, `https://data.lacity.org/api/views/2nrs-mtv8/rows.csv?accessType=DOWNLOAD`, dejó de funcionar y devolvía un error. El archivo descargado con la nueva URL también cambió el formato de las fechas, de `05/29/2020 12:00:00 AM` a `2020 May 29 12:00:00 AM`. Esto obligó a modificar los archivos que descargan y leen la base: `pipelines/t01_download_data.sh`, `sql/02_clean.sql` y `notebooks/nb01_estructura_perfilado.ipynb`.)
 
-### Condiciones de uso disponibles
+**Condiciones de uso disponibles**
 
 El conjunto de datos *Crime Data from 2020 to 2024* se publica en el portal de datos abiertos de la ciudad de Los Ángeles, con el LAPD como fuente (*attribution*: Los Angeles Police Department), bajo la licencia **Creative Commons 1.0 Universal (dedicación al dominio público, CC0)**: puede copiarse, modificarse y distribuirse sin necesidad de pedir permiso. Aun así, citamos la fuente como buena práctica. Dentro del ecosistema de datos abiertos, conocer la ocurrencia y ubicación de los delitos constituye un ejercicio de transparencia valioso para la ciudadanía, la academia y el sector empresarial.
 
-### Cobertura
+**Cobertura**
 
 La base registra los delitos denunciados o conocidos por el departamento de policía de Los Ángeles (LAPD), California, durante el periodo 2020 a 2024. Su cobertura geográfica abarca 21 áreas geográficas de la ciudad de Los Ángeles, California.
 
-### Unidad de observación
+**Unidad de observación**
 
 Cada fila representa un incidente delictivo (*crime incident*).
 
-### Principales columnas utilizadas (tal cual aparecen en la base original, capa `raw`)
+**Principales columnas utilizadas (tal cual aparecen en la base original, capa `raw`)**
 
 - `DATE OCC`: fecha de ocurrencia del incidente
 - `TIME OCC`: hora de ocurrencia del incidente
@@ -48,23 +48,19 @@ Cada fila representa un incidente delictivo (*crime incident*).
 - `Vict Sex`: sexo de la víctima
 - `Vict Age`: edad de la víctima
 
-### Preguntas desarrolladas en el análisis de la base
+**Preguntas desarrolladas en el análisis de la base**
 
-Pregunta 1: ¿Cuáles son los tres delitos más frecuentes en el acumulado 2020–2023, según el sexo de la víctima?
-
-Pregunta 2: ¿Cómo evolucionaron por año (2020–2023) los tres delitos más frecuentes de cada sexo?
-
-Pregunta 3: ¿En qué días de la semana y horas ocurre el principal delito de cada sexo?
-
-Pregunta 4: ¿Las áreas que concentran el 50 % de los delitos con víctima mujer son las mismas que para víctima hombre?
-
-Pregunta 5: ¿Qué áreas concentran el 50 % del principal delito de cada sexo, y cómo se comparan con el total de delitos?
+- **Pregunta 1:** ¿Cuáles son los tres delitos más frecuentes en el acumulado 2020–2023, según el sexo de la víctima?
+- **Pregunta 2:** ¿Cómo evolucionaron por año (2020–2023) los tres delitos más frecuentes de cada sexo?
+- **Pregunta 3:** ¿En qué días de la semana y horas ocurre el principal delito de cada sexo?
+- **Pregunta 4:** ¿Las áreas que concentran el 50 % de los delitos con víctima mujer son las mismas que para víctima hombre?
+- **Pregunta 5:** ¿Qué áreas concentran el 50 % del principal delito de cada sexo, y cómo se comparan con el total de delitos?
 
 Las cinco preguntas usan el mismo universo: 683,121 registros de 2020–2023 con víctima registrada como mujer (F) u hombre (M), equivalentes al 77.9 % de los registros del periodo.
 
-### Decisiones principales del análisis
+**Decisiones principales del análisis**
 
-Como equipo nos planteamos cinco preguntas; las cinco, junto con su análisis exploratorio, se desarrollan en los notebooks. Para el reporte final seleccionamos tres:
+Como equipo nos planteamos cinco preguntas; las cinco, junto con su análisis exploratorio (EDA), se desarrollan en los notebooks. Para el reporte final seleccionamos tres:
 
 - **Pregunta central:** ¿Cuáles son los tres delitos más frecuentes en el acumulado 2020–2023, según el sexo de la víctima?
 - **Pregunta secundaria 1:** ¿En qué días de la semana y horas ocurre el principal delito de cada sexo?
@@ -72,27 +68,27 @@ Como equipo nos planteamos cinco preguntas; las cinco, junto con su análisis ex
 
 Además, el análisis se acota a 2020–2023 y a registros con víctima mujer u hombre, por las razones descritas en «Advertencias sobre la calidad de los datos».
 
-### Hallazgos principales
+**Hallazgos principales**
 
-**Pregunta 1:** ¿Cuáles son los tres delitos más frecuentes en el acumulado 2020–2023, según el sexo de la víctima?
+1. **Pregunta 1:** ¿Cuáles son los tres delitos más frecuentes en el acumulado 2020–2023, según el sexo de la víctima?
 
-**Hallazgo principal:** La lesión física simple es común a ambos sexos, pero el resto de la composición difiere. Entre las mujeres, la lesión simple por parte de la pareja íntima, la lesión física simple y el robo de identidad están prácticamente empatados (entre 32,435 y 33,193 registros); entre los hombres, los tres principales son la lesión física simple, la lesión agravada con arma mortal y el robo al interior de vehículos. La violencia de pareja aparece solo entre los tres principales delitos de las mujeres, aunque los datos por sí solos no permiten establecer sus causas.
+- **Hallazgo principal:** La lesión física simple es común a ambos sexos, pero el resto de la composición difiere. Entre las mujeres, la lesión simple por parte de la pareja íntima, la lesión física simple y el robo de identidad están prácticamente empatados (entre 32,435 y 33,193 registros); entre los hombres, los tres principales son la lesión física simple, la lesión agravada con arma mortal y el robo al interior de vehículos. La violencia de pareja aparece solo entre los tres principales delitos de las mujeres, aunque los datos por sí solos no permiten establecer sus causas.
 
-**Pregunta 2:** ¿Cómo evolucionaron por año (2020–2023) los tres delitos más frecuentes de cada sexo?
+2. **Pregunta 2:** ¿Cómo evolucionaron por año (2020–2023) los tres delitos más frecuentes de cada sexo?
 
 **Hallazgo principal:** La mayoría de los delitos se mantuvo relativamente estable entre 2020 y 2023. La excepción es el robo de identidad con víctima mujer, que pasa de alrededor de 4,500 registros en 2020 a cerca de 14,000 en 2022 y vuelve a bajar en 2023; su lugar entre los tres principales delitos depende en buena medida de ese año.
 
-**Pregunta 3:** ¿En qué días de la semana y horas ocurre el principal delito de cada sexo?
+3. **Pregunta 3:** ¿En qué días de la semana y horas ocurre el principal delito de cada sexo?
 
-**Hallazgo principal:** La lesión simple por parte de la pareja íntima se concentra en las noches, sobre todo de fin de semana; la lesión física simple contra hombres se concentra en las tardes. La hora de ocurrencia presenta amontonamiento en las 12:00 y las 00:01, que no debe interpretarse como concentración real.
+- **Hallazgo principal:** La lesión simple por parte de la pareja íntima se concentra en las noches, sobre todo de fin de semana; la lesión física simple contra hombres se concentra en las tardes. La hora de ocurrencia presenta amontonamiento en las 12:00 y las 00:01, que no debe interpretarse como concentración real.
 
-**Pregunta 4:** ¿Las áreas que concentran el 50 % de los delitos con víctima mujer son las mismas que para víctima hombre?
+4. **Pregunta 4:** ¿Las áreas que concentran el 50 % de los delitos con víctima mujer son las mismas que para víctima hombre?
 
-**Hallazgo principal:** 9 de 21 áreas reúnen al menos el 50 % de los delitos de cada sexo, una concentración moderada (con un reparto uniforme se necesitarían alrededor de 10.5). Las áreas coinciden en 6 de 9; Southwest, Southeast y Olympic aparecen solo para mujeres, y Topanga, West Valley y Wilshire solo para hombres.
+- **Hallazgo principal:** 9 de 21 áreas reúnen al menos el 50 % de los delitos de cada sexo, una concentración moderada (con un reparto uniforme se necesitarían alrededor de 10.5). Las áreas coinciden en 6 de 9; Southwest, Southeast y Olympic aparecen solo para mujeres, y Topanga, West Valley y Wilshire solo para hombres.
 
-**Pregunta 5:** ¿Qué áreas concentran el 50 % del principal delito de cada sexo, y cómo se comparan con el total de delitos?
+5. **Pregunta 5:** ¿Qué áreas concentran el 50 % del principal delito de cada sexo, y cómo se comparan con el total de delitos?
 
-**Hallazgo principal:** La violencia de pareja contra mujeres se concentra en el sur de la ciudad (77th Street, Southeast y Southwest) y requiere 8 áreas para alcanzar el 50 %; la lesión física simple contra hombres se concentra en Central y Hollywood. 77th Street y Newton son las únicas áreas presentes en todos los grupos de concentración. Los datos son cifras absolutas y no tasas por habitante, por lo que no permiten afirmar que un área sea más riesgosa que otra.
+- **Hallazgo principal:** La violencia de pareja contra mujeres se concentra en el sur de la ciudad (77th Street, Southeast y Southwest) y requiere 8 áreas para alcanzar el 50 %; la lesión física simple contra hombres se concentra en Central y Hollywood. 77th Street y Newton son las únicas áreas presentes en todos los grupos de concentración. Los datos son cifras absolutas y no tasas por habitante, por lo que no permiten afirmar que un área sea más riesgosa que otra.
 
 **Rutas de las figuras publicadas:**
 
@@ -102,7 +98,7 @@ Además, el análisis se acota a 2020–2023 y a registros con víctima mujer u 
 - Pregunta 4: `docs/imgs/figura_04.png`
 - Pregunta 5: `docs/imgs/figura_05.png`
 
-### Advertencias sobre la calidad de los datos
+**Advertencias sobre la calidad de los datos**
 
 Se reconocen dos observaciones:
 
@@ -110,7 +106,7 @@ Se reconocen dos observaciones:
 
 2. Al trabajar únicamente con delitos determinados por el sexo de la víctima (F o M) es posible que se descarten delitos cuyo sexo de la víctima fue mal capturado o desconocido, así como delitos en donde no necesariamente se reporta el sexo de una víctima, como en el robo de vehículos.
 
-### Breve reflexión: ¿qué fue lo más difícil?, ¿qué hallazgo es más sólido y cuál más frágil?, ¿qué cambiarían con más tiempo?
+**Breve reflexión: ¿qué fue lo más difícil?, ¿qué hallazgo es más sólido y cuál más frágil?, ¿qué cambiarían con más tiempo?**
 
 Lo más difícil fue construir las capas `clean` y `model` en SQL, ya que si no estaban bien escritas no se podían ejecutar en la terminal ni continuar con los pasos siguientes. La capa `clean` implicó explorar la base para identificar qué era necesario limpiar y bajo qué criterios, además de tener claras las preguntas para saber qué variables conservar. Uno de los principales retos fue transformar la fecha y la hora, que venían como texto y en formatos distintos, para unirlas en una sola variable de fecha y obtener a partir de ella la hora, el día de la semana y el año. También fue necesario definir criterios para dejar como vacíos los valores no válidos de sexo de la víctima (distintos de F, M o X) y de edad (fuera del rango de 1 a 99), así como decidir en qué capa aplicar el recorte del periodo 2020–2023: lo dejamos en `model` para que `clean` conservara la serie completa y el perfilado pudiera mostrar la caída de registros en 2024. De igual forma, la capa `model` requirió tener bien definidas las preguntas para saber qué información se quería mostrar en las gráficas.
 
@@ -159,13 +155,13 @@ Con más tiempo se incorporarían datos de población por área para calcular ta
 
 Los notebooks importan las funciones del paquete `delitos_la` (por ejemplo, `from delitos_la.analysis.consultas import top_delitos`). El paquete se instala con `uv sync`, tanto en el ambiente local como dentro de Docker.
 
-### Descripción de las capas
+**Descripción de las capas**
 
-- `raw`: Corresponde a datos de origen, sin transformaciones ([completar] filas).
-- `clean`: Corresponde a datos estandarizados y validados, con base en las instrucciones descritas en el archivo `sql/02_clean.sql` ([completar] filas; 2020–2024).
+- `raw`: Corresponde a datos de origen, sin transformaciones (1,004,894 filas).
+- `clean`: Corresponde a datos estandarizados y validados, con base en las instrucciones descritas en el archivo `sql/02_clean.sql` (1,004,894 filas; 2020–2024).
 - `model`: Corresponde a entidades, eventos u otras tablas desarrolladas para el análisis e interpretación de datos, con base en las instrucciones descritas en el archivo `sql/03_model.sql`. Contiene tres tablas agregadas (`del_sexo`, `del_dia_hora` y `del_area`) construidas sobre 683,121 registros de 2020–2023 con víctima mujer u hombre.
 
-### Decisiones importantes de limpieza
+**Decisiones importantes de limpieza**
 
 En la capa `clean` se crea la tabla `delitos_LA` con todos los registros del archivo original (2020–2024) y solo con las columnas necesarias para el análisis, renombradas con minúsculas y sin espacios, y con el tipo de dato correcto. La fecha y la hora de ocurrencia, que vienen como texto en dos campos distintos, se unen en una sola variable de fecha y hora (`fecha_occ`); a partir de los campos originales se obtienen además la hora, el día de la semana y el año.
 
@@ -236,7 +232,15 @@ bash pipelines/t02_build_db.sh
 uv run jupyter lab
 ```
 
-Ejecuta ambos notebooks de principio a fin y en orden (ver la sección 5). Las figuras seleccionadas se regeneran en `docs/imgs/`.
+Ejecuta ambos notebooks de principio a fin y en orden (ver la sección 5). Las figuras seleccionadas se regeneran en `docs/imgs/`. Luego cierras con Ctrl + C en la terminal.
+
+**Paso 6: Renderizar Quarto**
+
+```
+quarto render .
+```
+
+Genera el sitio web en html.
 
 ---
 
@@ -309,7 +313,7 @@ Si modificas las dependencias o el `Dockerfile`, reconstruye la imagen y vuelve 
 
 ## 5. Requisitos, versiones, acceso a Jupyter y notebooks
 
-### Requisitos y versiones utilizadas
+**Requisitos y versiones utilizadas**
 
 | Herramienta | Sin Docker | Con Docker | Versión utilizada |
 |---|---|---|---|
@@ -337,12 +341,12 @@ Después cierra y vuelve a abrir la terminal, y verifica con `uv --version`.
 curl https://install.duckdb.org | bash
 ```
 
-### Acceso a Jupyter
+**Acceso a Jupyter**
 
 - **Sin Docker:** `uv run jupyter lab` y copiar en el navegador el enlace que aparece en la terminal (`http://localhost:8888/lab?token=...`). Se cierra con `Ctrl + C` en la terminal. Los notebooks también pueden abrirse en VS Code (`code .`), seleccionando el kernel `.venv`.
 - **Con Docker:** JupyterLab arranca solo con `docker compose up -d`; el token se obtiene con `docker compose logs analysis`.
 
-### Orden de ejecución de los notebooks
++*Orden de ejecución de los notebooks**
 
 Ejecutar cada notebook completo (**Kernel → Restart Kernel and Run All Cells**), en este orden:
 
@@ -351,7 +355,7 @@ Ejecutar cada notebook completo (**Kernel → Restart Kernel and Run All Cells**
 
 Ambos notebooks cierran su conexión a la base al final (`con.close()`).
 
-### Regeneración de las figuras
+**Regeneración de las figuras**
 
 El notebook 2 guarda automáticamente las figuras en `docs/imgs/` (`figura_01.png` a `figura_05.png`). Para regenerarlas, basta con volver a ejecutar completo el notebook.
 
@@ -359,7 +363,7 @@ El notebook 2 guarda automáticamente las figuras en `docs/imgs/` (`figura_01.pn
 
 ## 6. Cómo visualizar el reporte Quarto
 
-### Sitio publicado
+**Sitio publicado**
 
 https://dulcetorres220799.github.io/progra-gatos/
 
@@ -367,7 +371,7 @@ El reporte se publica automáticamente en GitHub Pages mediante el workflow `.gi
 
 Para que la publicación funcione, el repositorio debe ser público y, en **Settings → Pages → Build and deployment**, la fuente debe ser **GitHub Actions**.
 
-### Renderizar en local
+**Renderizar en local**
 
 **Paso 1: Si no tienes Quarto, sal del repositorio con**
 
@@ -403,14 +407,14 @@ El sitio se genera en `_site/` (carpeta que no se versiona). Para verlo mientras
 
 ## 7. Verificación de ambas alternativas y limitaciones conocidas
 
-### Verificación
+**Verificación**
 
 Probamos las dos opciones desde un clon nuevo del repositorio, sin datos ni base previos. Entre una prueba y otra borramos el CSV y la base, para que ambas partieran de cero.
 
 | Resultado | Sin Docker | Con Docker |
 |---|---|---|
-| Filas en `raw.delitos_LA` | [completar] | [completar] |
-| Filas en `clean.delitos_LA` | [completar] | [completar] |
+| Filas en `raw.delitos_LA` | 1,004,894 | 1,004,894 |
+| Filas en `clean.delitos_LA` | 1,004,894 | 1,004,894 |
 | Registros 2020–2023 con víctima F o M | 683,121 | 683,121 |
 | Pregunta 1, delito más frecuente (mujeres) | 33,193 | 33,193 |
 | Pregunta 1, delito más frecuente (hombres) | 36,359 | 36,359 |
@@ -419,7 +423,7 @@ Probamos las dos opciones desde un clon nuevo del repositorio, sin datos ni base
 
 Con la versión actual de la fuente, los resultados de la pregunta 1 coinciden con los de la Tarea 4.
 
-### Limitaciones conocidas
+**Limitaciones conocidas**
 
 1. La fuente puede cambiar sin aviso: entre la Tarea 4 y este proyecto cambiaron la URL de descarga y el formato de las fechas. Si vuelve a ocurrir, habría que actualizar `pipelines/t01_download_data.sh`, `sql/02_clean.sql` y el notebook 1.
 2. El `Dockerfile` instala las versiones más recientes de uv y de la CLI de DuckDB, sin fijarlas, por lo que una imagen construida en el futuro podría usar versiones distintas.
@@ -430,14 +434,12 @@ Con la versión actual de la fuente, los resultados de la pregunta 1 coinciden c
 
 ## 8. Uso de inteligencia artificial
 
-[Revisar y ajustar con lo que haya usado cada integrante del equipo.]
-
-Utilizamos Claude (Anthropic) como herramienta de consulta durante el proyecto. Los temas que más consultamos fueron:
+Utilizamos Claude como herramienta de consulta durante el proyecto. Los temas que más consultamos fueron:
 
 - **Comprensión de las instrucciones** del proyecto final y de conceptos como variables de entorno, paquetes de Python, Docker y GitHub Actions.
-- **Interpretación de mensajes de error**: el error 410 al descargar la base (cambio de URL), el nuevo formato de fechas en `sql/02_clean.sql` y en el notebook 1, la conexión con Docker Desktop y la primera publicación fallida en GitHub Pages.
+- **Interpretación de mensajes de error**: el error al descargar la base (cambio de URL), el nuevo formato de fechas en `sql/02_clean.sql` y en el notebook 1, la conexión con Docker Desktop y la primera publicación fallida en GitHub Pages.
 - **Dudas de sintaxis** de Bash, Git, SQL (formatos de fecha con `strptime`), YAML y Markdown.
-- **Organización del código**: separar los scripts de `pipelines/`, configurar `pyproject.toml` para instalar el paquete `delitos_la` y mover las funciones de los notebooks a los módulos de `src/`.
+- **Organización del código**: configurar `pyproject.toml` para instalar el paquete `delitos_la` y mover las funciones de los notebooks a los módulos de `src/`.
 - **Redacción**: pulir la redacción del `CHANGELOG.md`, de los comentarios que documentan las funciones de `src/` y la reorganización de este README a partir de nuestra versión de la Tarea 4.
 
 Todo lo entregado fue implementado, revisado y ejecutado por el equipo.
