@@ -1,7 +1,12 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-#GRAFICAR CONCENTRACION
+# GRAFICAR CONCENTRACION
+# Define una función llamada graficar_concentracion que dibuja dos mapas de calor (mujeres y hombres)
+# y marca en rojo las áreas que concentran el 50% de los delitos.
+# Los parámetros de esta función son: df_muj y df_hom (tablas que entrega areas_50, con nom_area,
+# grupo_50 y pct_acum); titulo_muj, titulo_hom y titulo_general (títulos); nota (texto al pie);
+# ruta (archivo .png donde se guarda); figsize (tamaño de la figura) y fontsize (tamaño de los títulos).
 def graficar_concentracion(df_muj, df_hom, titulo_muj, titulo_hom,
                            titulo_general, nota, ruta, figsize=(9, 8),
                            fontsize=None):
@@ -45,6 +50,11 @@ def graficar_concentracion(df_muj, df_hom, titulo_muj, titulo_hom,
 
 
 # GRAFICAR DIA HORA
+# Define una función llamada graficar_dia_hora que dibuja dos mapas de calor (mujeres y hombres)
+# de delitos por día de la semana y hora, con la misma escala de color.
+# Los parámetros de esta función son: tabla_muj y tabla_hom (tablas con días en filas y horas en columnas);
+# delito_muj y delito_hom (delito en el título de cada panel); titulo_general (título);
+# nota (texto al pie) y ruta (archivo .png donde se guarda).
 def graficar_dia_hora(tabla_muj, tabla_hom, delito_muj,
                      delito_hom, titulo_general, nota, ruta):
 
@@ -86,6 +96,11 @@ def graficar_dia_hora(tabla_muj, tabla_hom, delito_muj,
 
 
 # GRAFICAR EVOLUCION
+# Define una función llamada graficar_evolucion que dibuja dos gráficas de líneas (mujeres y hombres)
+# con el número de delitos por año, una línea por tipo de delito.
+# Los parámetros de esta función son: anio_muj y anio_hom (tablas con anio, n_delitos y delito);
+# anios (años del eje horizontal); titulo_general (título); nota (texto al pie)
+# y ruta (archivo .png donde se guarda).
 def graficar_evolucion(anio_muj, anio_hom, anios,
                        titulo_general, nota, ruta):
 
@@ -128,6 +143,10 @@ def graficar_evolucion(anio_muj, anio_hom, anios,
 
 
 # GRAFICAR TOP DELIOS
+# Define una función llamada graficar_top_delitos que dibuja dos gráficas de barras (mujeres y hombres)
+# con los delitos más frecuentes y su número de registros.
+# Los parámetros de esta función son: df_muj y df_hom (tablas que entrega top_delitos, con delito
+# y n_delitos); titulo_general (título); nota (texto al pie) y ruta (archivo .png donde se guarda).
 def graficar_top_delitos(df_muj, df_hom, titulo_general, nota, ruta):
 
     fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
