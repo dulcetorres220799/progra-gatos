@@ -434,12 +434,12 @@ Con la versión actual de la fuente, los resultados de la pregunta 1 coinciden c
 
 ## 8. Uso de inteligencia artificial
 
-Utilizamos Claude como herramienta de consulta durante el proyecto. Los temas que más consultamos fueron:
+Usamos Claude (Anthropic) como herramienta de consulta durante el proyecto. Los temas que más consultamos fueron:
 
-- **Comprensión de las instrucciones** del proyecto final y de conceptos como variables de entorno, paquetes de Python, Docker y GitHub Actions.
-- **Interpretación de mensajes de error**: el error al descargar la base (cambio de URL), el nuevo formato de fechas en `sql/02_clean.sql` y en el notebook 1, la conexión con Docker Desktop y la primera publicación fallida en GitHub Pages.
-- **Dudas de sintaxis** de Bash, Git, SQL (formatos de fecha con `strptime`), YAML y Markdown.
-- **Organización del código**: configurar `pyproject.toml` para instalar el paquete `delitos_la` y mover las funciones de los notebooks a los módulos de `src/`.
-- **Redacción**: pulir la redacción del `CHANGELOG.md`, de los comentarios que documentan las funciones de `src/` y la reorganización de este README a partir de nuestra versión de la Tarea 4.
+- **Comprender conceptos e instrucciones:** aclarar dudas sobre las instrucciones del proyecto final y sobre variables de entorno, paquetes de Python, Docker y GitHub Actions.
+- **Interpretar mensajes de error:** entender la causa de los errores que encontramos y cómo corregirlos: la falla al descargar la base (por el cambio de URL), el nuevo formato de fechas en sql/02_clean.sql y en el notebook 1, la conexión con Docker Desktop y la primera publicación fallida en GitHub Pages.
+- **Resolver dudas de sintaxis:** Bash, Git, SQL (formatos de fecha con strptime), YAML y Markdown.
+- **Revisar la organización del código:** revisar nuestra configuración de pyproject.toml para instalar el paquete delitos_la y nuestra migración de funciones de los notebooks a los módulos de src/, señalando errores y sugiriendo correcciones.
+- **Mejorar la redacción:** sugerir mejoras a nuestras versiones del CHANGELOG.md, de los comentarios que documentan las funciones de src/ y de este README, que reorganizamos a partir de nuestra versión de la Tarea 4.
 
-Todo lo entregado fue implementado, revisado y ejecutado por el equipo.
+Todo lo consultado fue revisado por el equipo antes de ser implementado.
