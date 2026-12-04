@@ -70,23 +70,23 @@ Además, el análisis se acota a 2020–2023 y a registros con víctima mujer u 
 
 **Hallazgos principales**
 
-1. **Pregunta 1:** ¿Cuáles son los tres delitos más frecuentes en el acumulado 2020–2023, según el sexo de la víctima?
+**Pregunta 1:** ¿Cuáles son los tres delitos más frecuentes en el acumulado 2020–2023, según el sexo de la víctima?
 
 - **Hallazgo principal:** La lesión física simple es común a ambos sexos, pero el resto de la composición difiere. Entre las mujeres, la lesión simple por parte de la pareja íntima, la lesión física simple y el robo de identidad están prácticamente empatados (entre 32,435 y 33,193 registros); entre los hombres, los tres principales son la lesión física simple, la lesión agravada con arma mortal y el robo al interior de vehículos. La violencia de pareja aparece solo entre los tres principales delitos de las mujeres, aunque los datos por sí solos no permiten establecer sus causas.
 
-2. **Pregunta 2:** ¿Cómo evolucionaron por año (2020–2023) los tres delitos más frecuentes de cada sexo?
+**Pregunta 2:** ¿Cómo evolucionaron por año (2020–2023) los tres delitos más frecuentes de cada sexo?
 
-**Hallazgo principal:** La mayoría de los delitos se mantuvo relativamente estable entre 2020 y 2023. La excepción es el robo de identidad con víctima mujer, que pasa de alrededor de 4,500 registros en 2020 a cerca de 14,000 en 2022 y vuelve a bajar en 2023; su lugar entre los tres principales delitos depende en buena medida de ese año.
+- **Hallazgo principal:** La mayoría de los delitos se mantuvo relativamente estable entre 2020 y 2023. La excepción es el robo de identidad con víctima mujer, que pasa de alrededor de 4,500 registros en 2020 a cerca de 14,000 en 2022 y vuelve a bajar en 2023; su lugar entre los tres principales delitos depende en buena medida de ese año.
 
-3. **Pregunta 3:** ¿En qué días de la semana y horas ocurre el principal delito de cada sexo?
+**Pregunta 3:** ¿En qué días de la semana y horas ocurre el principal delito de cada sexo?
 
 - **Hallazgo principal:** La lesión simple por parte de la pareja íntima se concentra en las noches, sobre todo de fin de semana; la lesión física simple contra hombres se concentra en las tardes. La hora de ocurrencia presenta amontonamiento en las 12:00 y las 00:01, que no debe interpretarse como concentración real.
 
-4. **Pregunta 4:** ¿Las áreas que concentran el 50 % de los delitos con víctima mujer son las mismas que para víctima hombre?
+**Pregunta 4:** ¿Las áreas que concentran el 50 % de los delitos con víctima mujer son las mismas que para víctima hombre?
 
 - **Hallazgo principal:** 9 de 21 áreas reúnen al menos el 50 % de los delitos de cada sexo, una concentración moderada (con un reparto uniforme se necesitarían alrededor de 10.5). Las áreas coinciden en 6 de 9; Southwest, Southeast y Olympic aparecen solo para mujeres, y Topanga, West Valley y Wilshire solo para hombres.
 
-5. **Pregunta 5:** ¿Qué áreas concentran el 50 % del principal delito de cada sexo, y cómo se comparan con el total de delitos?
+**Pregunta 5:** ¿Qué áreas concentran el 50 % del principal delito de cada sexo, y cómo se comparan con el total de delitos?
 
 - **Hallazgo principal:** La violencia de pareja contra mujeres se concentra en el sur de la ciudad (77th Street, Southeast y Southwest) y requiere 8 áreas para alcanzar el 50 %; la lesión física simple contra hombres se concentra en Central y Hollywood. 77th Street y Newton son las únicas áreas presentes en todos los grupos de concentración. Los datos son cifras absolutas y no tasas por habitante, por lo que no permiten afirmar que un área sea más riesgosa que otra.
 
@@ -317,13 +317,13 @@ Si modificas las dependencias o el `Dockerfile`, reconstruye la imagen y vuelve 
 
 | Herramienta | Sin Docker | Con Docker | Versión utilizada |
 |---|---|---|---|
-| Git | Sí | Sí | [completar] |
+| Git | Sí | Sí | git version 2.53.0 |
 | Bash y curl | Sí | Incluidos en la imagen | — |
-| uv | Sí | Incluido en la imagen | [completar con `uv --version`] |
+| uv | Sí | Incluido en la imagen | uv 0.13.1 (x86_64-unknown-linux-gnu) |
 | Python | Lo instala uv | Incluido en la imagen | 3.12 |
-| DuckDB CLI | Sí | Incluido en la imagen | [completar con `duckdb --version`] |
-| Docker y Docker Compose | No | Sí | [completar con `docker --version`] |
-| Quarto | Solo para visualizar el reporte | Fuera del contenedor | [completar con `quarto --version`] |
+| DuckDB CLI | Sí | Incluido en la imagen | v2.0.0 (Cyanoptera) d54cbbe3df |
+| Docker y Docker Compose | No | Sí | Docker version 29.9.3, build 5457199 |
+| Quarto | Solo para visualizar el reporte | Fuera del contenedor | 1.11.9 |
 
 Las librerías de Python (DuckDB, pandas, matplotlib, seaborn, ipykernel y JupyterLab) están declaradas en `pyproject.toml` y sus versiones exactas en `uv.lock`.
 
