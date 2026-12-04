@@ -346,7 +346,7 @@ curl https://install.duckdb.org | bash
 - **Sin Docker:** `uv run jupyter lab` y copiar en el navegador el enlace que aparece en la terminal (`http://localhost:8888/lab?token=...`). Se cierra con `Ctrl + C` en la terminal. Los notebooks también pueden abrirse en VS Code (`code .`), seleccionando el kernel `.venv`.
 - **Con Docker:** JupyterLab arranca solo con `docker compose up -d`; el token se obtiene con `docker compose logs analysis`.
 
-+*Orden de ejecución de los notebooks**
+**Orden de ejecución de los notebooks**
 
 Ejecutar cada notebook completo (**Kernel → Restart Kernel and Run All Cells**), en este orden:
 
@@ -434,12 +434,12 @@ Con la versión actual de la fuente, los resultados de la pregunta 1 coinciden c
 
 ## 8. Uso de inteligencia artificial
 
-Usamos Claude (Anthropic) como herramienta de consulta durante el proyecto. Los temas que más consultamos fueron:
+Usamos Claude (Anthropic) como herramienta de consulta durante el proyecto, siempre sobre código y textos que el equipo ya había escrito. Los temas que más consultamos fueron:
 
-- **Comprender conceptos e instrucciones:** aclarar dudas sobre las instrucciones del proyecto final y sobre variables de entorno, paquetes de Python, Docker y GitHub Actions.
-- **Interpretar mensajes de error:** entender la causa de los errores que encontramos y cómo corregirlos: la falla al descargar la base (por el cambio de URL), el nuevo formato de fechas en sql/02_clean.sql y en el notebook 1, la conexión con Docker Desktop y la primera publicación fallida en GitHub Pages.
-- **Resolver dudas de sintaxis:** Bash, Git, SQL (formatos de fecha con strptime), YAML y Markdown.
-- **Revisar la organización del código:** revisar nuestra configuración de pyproject.toml para instalar el paquete delitos_la y nuestra migración de funciones de los notebooks a los módulos de src/, señalando errores y sugiriendo correcciones.
-- **Mejorar la redacción:** sugerir mejoras a nuestras versiones del CHANGELOG.md, de los comentarios que documentan las funciones de src/ y de este README, que reorganizamos a partir de nuestra versión de la Tarea 4.
+* **Comprender conceptos e instrucciones:** aclarar dudas sobre las instrucciones del proyecto final y sobre variables de entorno, paquetes de Python, Docker y GitHub Actions.
+* **Interpretar mensajes de error:** entender la causa de los errores que encontramos y cómo corregirlos. En particular, la falla al descargar la base (por el cambio de URL), el nuevo formato de fechas en `sql/02_clean.sql` y en el notebook 1, la conexión con Docker Desktop y la primera publicación fallida en GitHub Pages.
+* **Resolver dudas de sintaxis:** Bash, Git, SQL (formatos de fecha con `strptime`), YAML y Markdown.
+* **Revisar la organización del código:** revisar nuestra configuración de `pyproject.toml` para instalar el paquete `delitos_la` y nuestra migración de funciones de los notebooks a los módulos de `src/`, señalando errores y sugiriendo correcciones.
+* **Mejorar la redacción:** sugerir mejoras a nuestras versiones del `CHANGELOG.md`, de los comentarios que documentan las funciones de `src/` y de este README, que reorganizamos a partir de nuestra versión de la Tarea 4.
 
 Todo lo consultado fue revisado por el equipo antes de ser implementado.
