@@ -1,0 +1,13 @@
+---
+title: "Delitos en Los Ángeles según el sexo de la víctima, 2020–2023"
+subtitle: "Análisis descriptivo de delitos según el sexo de la víctima, LAPD 2020-2023"
+lang: es
+format:
+  html:
+    embed-resources: true
+---
+
+Este sitio presenta un análisis descriptivo de los delitos registrados por el Departamento de Policía de Los Ángeles entre 2020 y 2023, en las 21 áreas geográficas de la ciudad. Compara qué delitos afectan a mujeres y a hombres, cuándo ocurren y en qué áreas se concentran. 
+
+
+[Ver el reporte completo](docs/reporte.html)
